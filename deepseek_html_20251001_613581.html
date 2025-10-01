@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Presentes - Meus 15 Anos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e2a 0%, #1a1f4b 100%);
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(173, 216, 230, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(173, 216, 230, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 40% 80%, rgba(173, 216, 230, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 60% 20%, rgba(173, 216, 230, 0.1) 1px, transparent 1px);
+            background-size: 200px 200px, 300px 300px, 250px 250px, 350px 350px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .gift-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: radial-gradient(circle at 40% 40%, #4a7dff, #1a2b5f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            position: relative;
+        }
+
+        .gift-icon::before {
+            content: "🎁";
+            font-size: 40px;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.8));
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 auto;
+            width: 80%;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: -3px;
+            width: 8px;
+            height: 8px;
+            background-color: #d4af37;
+            border-radius: 50%;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .gift-list {
+            counter-reset: gift-counter;
+            list-style: none;
+            padding: 20px;
+            background: rgba(10, 14, 42, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-list::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .gift-item {
+            counter-increment: gift-counter;
+            padding: 12px 15px 12px 50px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            position: relative;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .gift-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateX(5px);
+        }
+
+        .gift-item::before {
+            content: counter(gift-counter);
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #d4af37;
+        }
+
+        .gift-item::after {
+            content: "🦋";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .special-item {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), transparent);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 15px 15px 15px 50px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .special-item::before {
+            background: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            color: rgba(212, 175, 55, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Elementos decorativos */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #d4af37;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .gift-item {
+                font-size: 1rem;
+                padding: 10px 15px 10px 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="gift-icon"></div>
+            <h1 class="title">🎁 Lista de Presentes – Meus 15 Anos</h1>
+            <div class="divider"></div>
+        </header>
+
+        <ol class="gift-list">
+            <li class="gift-item">Camiseta simples com estampa de anime (modelo básico)</li>
+            <li class="gift-item">Chaveiro acrílico de personagem de anime</li>
+            <li class="gift-item">Adesivos de anime (kits com vários)</li>
+            <li class="gift-item">Pôster pequeno de anime (impressão simples)</li>
+            <li class="gift-item">Capinha básica de celular com estampa de anime</li>
+            <li class="gift-item">Caneca com desenho de anime</li>
+            <li class="gift-item">Miniatura de personagem (de plástico ou chaveiro)</li>
+            <li class="gift-item">Caderno ou sketchbook pequeno para desenho</li>
+            <li class="gift-item">Kit lápis de cor (12 a 24 cores)</li>
+            <li class="gift-item">Canetas brush (set com 2-3 unidades)</li>
+            <li class="gift-item">Estojo para material de arte</li>
+            <li class="gift-item">Pulseira simples com pingente (folheada ou silicone)</li>
+            <li class="gift-item">Colar com pingente pequeno (bijuteria)</li>
+            <li class="gift-item">Anel simples e ajustável</li>
+            <li class="gift-item">Brincos pequenos (folheados)</li>
+            <li class="gift-item">Bolsa pequena de tecido (tipo tote)</li>
+            <li class="gift-item">Tiara simples de tecido ou metal</li>
+            <li class="gift-item">Presilha para cabelo</li>
+            <li class="gift-item">Relógio digital simples (modelo básico)</li>
+            <li class="gift-item">Squeeze plástico esportivo pequeno</li>
+            <li class="gift-item">Bola de vôlei mini decorativa (plástico)</li>
+            <li class="gift-item">Chaveiro de vôlei</li>
+            <li class="gift-item">Almofada pequena com estampa (tecido simples)</li>
+            <li class="gift-item">Camiseta básica com tema de vôlei</li>
+            <li class="gift-item">Marcador de página magnético</li>
+            <li class="gift-item">Luminária portátil pequena (LED)</li>
+            <li class="gift-item">Diário de leitura simples (sem capa dura)</li>
+            <li class="gift-item">Body splash mini (Avon ou Natura)</li>
+            <li class="gift-item">Mini perfume (versão viagem ou amostra)</li>
+            <li class="gift-item">Hidratante corporal pequeno (marca acessível)</li>
+            <li class="gift-item">Lip tint ou gloss simples</li>
+            <li class="gift-item">Kit básico de cuidados para pele (sabonete + creme)</li>
+            <li class="gift-item">Espelho de bolsa pequeno (plástico)</li>
+            <li class="gift-item">Cartela de adesivos variados (anime, frases)</li>
+            <li class="gift-item">Caneta gel com glitter</li>
+            <li class="gift-item">Bloco de notas pequeno</li>
+            <li class="gift-item">Lixa de unha simples</li>
+            <li class="gift-item">Kit esmalte básico (um ou dois tons)</li>
+            <li class="gift-item">Caderneta pequena para anotações</li>
+            <li class="gift-item">Pop socket com tema anime</li>
+            <li class="gift-item">Bottons de anime ou frases (kits)</li>
+            <li class="gift-item">Mochilinha pequena (para acessórios)</li>
+            <li class="gift-item">Bolsa carteira pequena</li>
+            <li class="gift-item">Pôster (impressão caseira)</li>
+            <li class="gift-item">Chaveiro com nome ou inicial (personalizado simples)</li>
+            <li class="gift-item">Porta-joias simples de acrílico</li>
+            <li class="gift-item">Cartão feito à mão com mensagem</li>
+            <li class="gift-item">Caixa surpresa com mix de coisinhas</li>
+            <li class="gift-item">Meias básicas</li>
+            <li class="gift-item">Kit papelaria criativa (clips, post-it, mini grampeador)</li>
+            <li class="gift-item">Caderno de desenho maior ou sketchbook avançado</li>
+            <li class="gift-item special-item">Dinheiro acima de 50 😉</li>
+        </ol>
+
+        <footer class="footer">
+            <p>Com carinho, para celebrar meus 15 anos!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionar estrelas cintilantes como elementos decorativos
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.querySelector('body');
+            const starCount = 20;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Posição aleatória
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Tamanho aleatório
+                const size = Math.random() * 3 + 1;
+                
+                // Duração da animação aleatória
+                const duration = Math.random() * 3 + 2;
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDuration = `${duration}s`;
+                
+                body.appendChild(star);
+            }
+        });
+    </script>
+</body>
+</html>
